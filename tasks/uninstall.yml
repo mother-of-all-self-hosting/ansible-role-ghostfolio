@@ -42,6 +42,7 @@
               {{ ghostfolio_container_network }}
           register: ghostfolio_network_deletion_result
           changed_when: ghostfolio_container_network in ghostfolio_network_deletion_result.stdout
+          failed_when: ghostfolio_network_deletion_result.rc != 0 and 'not found' not in ghostfolio_network_deletion_result.stderr
 
     - name: Ensure Ghostfolio path does not exist
       ansible.builtin.file:
