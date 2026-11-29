@@ -121,6 +121,9 @@
     mode: "0644"
   register: ghostfolio_systemd_service_result
 
+- name: Determine whether Ghostfolio container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether Ghostfolio needs a restart
   ansible.builtin.set_fact:
     ghostfolio_restart_necessary: >-
@@ -132,4 +135,5 @@
         or ghostfolio_network_creation_result_ansible_module.changed | default(false)
         or ghostfolio_network_creation_result_command.changed | default(false)
         or ghostfolio_systemd_service_result.changed | default(false)
+        or ghostfolio_container_stale | bool
       }}
