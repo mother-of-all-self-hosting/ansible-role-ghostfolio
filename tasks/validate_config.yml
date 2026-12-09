@@ -38,6 +38,12 @@
     - { "name": "ghostfolio_environment_variable_access_token_salt", when: true }
     - { "name": "ghostfolio_environment_variable_jwt_secret_key", when: true }
 
+- name: Fail if Ghostfolio architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ ghostfolio_architecture }}`) which is not currently supported.
+  when: "ghostfolio_architecture not in ['amd64', 'arm32', 'arm64']"
+
 - name: Fail if Ghostfolio logging level is invalid
   ansible.builtin.fail:
     msg: >-

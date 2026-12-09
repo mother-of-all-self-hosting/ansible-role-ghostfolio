@@ -18,6 +18,8 @@ ghostfolio_base_path: "/{{ ghostfolio_identifier }}"
 # renovate: datasource=docker depName=ghostfolio/ghostfolio versioning=semver
 ghostfolio_version: 3.103.0
 
+ghostfolio_architecture: amd64
+
 ghostfolio_uid: ""
 ghostfolio_gid: ""
 
