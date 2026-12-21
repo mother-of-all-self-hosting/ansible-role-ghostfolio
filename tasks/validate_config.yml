@@ -22,6 +22,8 @@
     - { "old": "ghostfolio_environment_variable_redis_db", "new": "ghostfolio_redis_db" }
     - { "old": "ghostfolio_http_header_content_permission_policy", "new": "ghostfolio_http_header_permissions_policy" }
     - { "old": "ghostfolio_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
+    - { "old": "ghostfolio_http_header_xss_protection", "new": "<removed> (deprecated; use ghostfolio_http_header_content_security_policy instead)" }
+    - { "old": "ghostfolio_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 - name: Fail if required Ghostfolio settings not defined
   ansible.builtin.fail:
